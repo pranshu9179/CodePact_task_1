@@ -1,4 +1,3 @@
-
 // import { motion } from "framer-motion";
 
 // export default function CategoryList() {
@@ -37,21 +36,29 @@
 //     },
 //   ];
 
-//   // Duplicate the array to create seamless infinite scroll
 //   const duplicatedCats = [...cats, ...cats];
 
+//   const gradientTextStyle = {
+//     background: "linear-gradient(90deg, #3b2d2f, #5a3c2a, #7c4d36, #1e3a5f)",
+//     backgroundSize: "300% 300%",
+//     WebkitBackgroundClip: "text",
+//     WebkitTextFillColor: "transparent",
+//     animation: "gradientMove 6s ease infinite",
+//   };
+
 //   return (
-//     <section className="py-10 overflow-hidden">
-//       <h3 className="text-3xl font-bold text-center mb-10" style={{ color: '#5a1a3d' }}>
-//         Explore by Fabrics
+//     <section className="py-16 overflow-hidden mt-16 mb-16 bg-gradient-to-r from-[#fffaf5] via-[#fbeee2] to-[#fde9db] rounded-xl shadow-inner">
+//       <h3
+//         className="text-4xl font-bold text-center mb-16 mt-4 tracking-wide"
+//         style={gradientTextStyle}
+//       >
+//         UNWRAP YOUR STYLE
 //       </h3>
-      
-//       <div className="relative">
+
+//       <div className="relative w-full">
 //         <motion.div
-//           className="flex gap-12"
-//           animate={{
-//             x: [0, -50 + "%"],
-//           }}
+//           className="flex gap-10 px-4"
+//           animate={{ x: ["0%", "-50%"] }}
 //           transition={{
 //             x: {
 //               repeat: Infinity,
@@ -62,29 +69,46 @@
 //           }}
 //         >
 //           {duplicatedCats.map((c, index) => (
-//             <div
+//             <motion.div
 //               key={`${c.title}-${index}`}
-//               className="flex flex-col items-center flex-shrink-0"
+//               className="flex flex-col items-center flex-shrink-0 group"
+//               whileHover={{
+//                 scale: 1.08,
+//                 transition: { duration: 0.4, ease: "easeInOut" },
+//               }}
 //             >
-//               <div className="w-40 h-40 rounded-full overflow-hidden border-4 border-pink-200 shadow-lg">
+//               <div className="relative w-36 h-36 sm:w-40 sm:h-40 rounded-full border-4 border-[#ffb861] shadow-xl group-hover:shadow-[#eecfa9] transition-shadow duration-300">
+//                 <div className="absolute inset-0 rounded-full bg-white/10 backdrop-blur-sm group-hover:backdrop-blur-lg transition duration-300" />
 //                 <img
 //                   src={c.img}
 //                   alt={c.title}
-//                   className="w-full h-full object-cover"
+//                   className="w-full h-full object-cover rounded-full scale-100 group-hover:scale-110 transition-transform duration-500"
 //                 />
 //               </div>
-//               <span className="mt-4 text-base font-medium">{c.title}</span>
-//             </div>
+//               <span className="mt-4 text-base sm:text-lg font-medium text-gray-800 group-hover:text-[#7c4d36] transition-colors duration-300">
+//                 {c.title}
+//               </span>
+//             </motion.div>
 //           ))}
 //         </motion.div>
 //       </div>
+
+//       {/* Gradient animation keyframes */}
+//       <style>
+//         {`
+//           @keyframes gradientMove {
+//             0% { background-position: 0% 50%; }
+//             50% { background-position: 100% 50%; }
+//             100% { background-position: 0% 50%; }
+//           }
+//         `}
+//       </style>
 //     </section>
 //   );
 // }
 
 
 import { motion } from "framer-motion";
-import { div } from "framer-motion/client";
 
 export default function CategoryList() {
   const cats = [
@@ -124,7 +148,6 @@ export default function CategoryList() {
 
   const duplicatedCats = [...cats, ...cats];
 
-  // Gradient animation classes for heading
   const gradientTextStyle = {
     background: "linear-gradient(90deg, #3b2d2f, #5a3c2a, #7c4d36, #1e3a5f)",
     backgroundSize: "300% 300%",
@@ -134,19 +157,17 @@ export default function CategoryList() {
   };
 
   return (
-    <div className="mb-16">
+    <section className="py-12 sm:py-16 overflow-hidden mt-16 mb-16 bg-gradient-to-r from-[#fffaf5] via-[#fbeee2] to-[#fde9db] rounded-xl shadow-inner">
       <h3
-        className="text-4xl font-bold text-center mb-16 mt-8"
+        className="text-2xl sm:text-3xl md:text-4xl font-bold text-center mb-12 sm:mb-16 mt-4 tracking-wide px-4"
         style={gradientTextStyle}
       >
-        {/* Alternative headings */}
-        Unwrap Your Style
-        {/* Or: "Fabrics That Inspire", "Unwrap Your Style", "Explore Fabric Wonders" */}
+        UNWRAP YOUR STYLE
       </h3>
 
-      <div className="relative">
+      <div className="relative w-full">
         <motion.div
-          className="flex gap-12"
+          className="flex gap-6 sm:gap-10 px-4 sm:px-6 md:px-10"
           animate={{ x: ["0%", "-50%"] }}
           transition={{
             x: {
@@ -158,19 +179,26 @@ export default function CategoryList() {
           }}
         >
           {duplicatedCats.map((c, index) => (
-            <div
+            <motion.div
               key={`${c.title}-${index}`}
-              className="flex flex-col items-center flex-shrink-0"
+              className="flex flex-col items-center flex-shrink-0 group w-28 sm:w-36 md:w-40"
+              whileHover={{
+                scale: 1.08,
+                transition: { duration: 0.4, ease: "easeInOut" },
+              }}
             >
-              <div className="w-40 h-40 rounded-full overflow-hidden border-4 border-pink-200 shadow-lg">
+              <div className="relative w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 rounded-full border-4 border-[#ffb861] shadow-xl group-hover:shadow-[#eecfa9] transition-shadow duration-300">
+                <div className="absolute inset-0 rounded-full bg-white/10 backdrop-blur-sm group-hover:backdrop-blur-lg transition duration-300" />
                 <img
                   src={c.img}
                   alt={c.title}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover rounded-full scale-100 group-hover:scale-110 transition-transform duration-500"
                 />
               </div>
-              <span className="mt-4 text-base font-medium">{c.title}</span>
-            </div>
+              <span className="mt-3 text-sm sm:text-base md:text-lg font-medium text-gray-800 group-hover:text-[#7c4d36] transition-colors duration-300 text-center">
+                {c.title}
+              </span>
+            </motion.div>
           ))}
         </motion.div>
       </div>
@@ -185,6 +213,6 @@ export default function CategoryList() {
           }
         `}
       </style>
-      </div>
+    </section>
   );
 }
